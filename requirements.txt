@@ -1,0 +1,30 @@
+# AIOS Core Dependencies
+httpx>=0.27.0
+aiofiles>=23.0
+pydantic>=2.0
+rich>=13.0
+typer>=0.9.0
+watchdog>=3.0
+
+# Memory & Knowledge
+chromadb>=0.4.0
+networkx>=3.0
+
+# Tools & Integration
+duckduckgo-search>=6.0
+mcp>=1.20.0
+playwright>=1.40.0
+
+# Web Dashboard
+fastapi>=0.109.0
+uvicorn>=0.27.0
+jinja2>=3.1.0
+python-multipart>=0.0.6
+
+# Testing
+pytest>=7.0
+pytest-asyncio>=0.23.0
+
+# Optional: Calendar & Email
+# icalendar>=5.0
+# caldav>=1.3.0

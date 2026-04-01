@@ -1,0 +1,21 @@
+[Unit]
+Description=AIOS Autopilot — Autonomous AI Operating Loop
+Documentation=https://github.com/yourusername/aios
+After=network.target ollama.service aios-daemon.service
+Wants=ollama.service aios-daemon.service
+
+[Service]
+Type=simple
+Environment="AIOS_DIR=%h/.aios"
+Environment="OLLAMA_HOST=http://localhost:11434"
+Environment="AIOS_MODEL=llama3.2:3b"
+Environment="AIOS_VERSION=0.1.0"
+ExecStart=/usr/bin/python3 %h/.aios/core/autopilot/autopilot.py
+Restart=on-failure
+RestartSec=10s
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=aios-autopilot
+
+[Install]
+WantedBy=default.target

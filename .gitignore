@@ -1,0 +1,94 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.venv/
+venv/
+env/
+
+# AIOS runtime
+.aios/
+*.sock
+*.pid
+
+# AIOS data (user-specific, never commit)
+.aios/memory/*.db
+.aios/memory/chroma/
+.aios/logs/
+.aios/cache/
+.aios/config/mcp_servers.json
+.aios/config/calendar_email.json
+.aios/browser/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+*.key
+*.pem
+.env
+.env.*
+secrets/
+
+# Logs
+*.log
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Build artifacts
+*.tar.gz
+*.zip
+dist/
+
+# Playwright
+.playwright/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+*.cover
+
+# IDE
+*.sublime-project
+*.sublime-workspace
+
+# Jupyter
+.ipynb_checkpoints/
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Ruff
+.ruff_cache/
+
+# ChromaDB
+chroma/
+
+# Ollama models (if stored locally)
+.ollama/
+
+# System
+/etc/
+/var/
+/usr/

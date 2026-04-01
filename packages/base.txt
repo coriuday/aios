@@ -1,0 +1,32 @@
+# AIOS Base Packages — Arch Linux
+# Install with: pacman -S --needed - < packages/base.txt
+
+base-devel
+git
+curl
+wget
+unzip
+zip
+python
+python-pip
+python-virtualenv
+nodejs
+npm
+sqlite
+jq
+fzf
+ripgrep
+fd
+bat
+eza
+zsh
+tmux
+htop
+neofetch
+openssh
+man-db
+man-pages
+less
+vim
+neovim
+socat

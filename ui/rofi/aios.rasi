@@ -1,0 +1,87 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   AIOS — Rofi Theme
+   AI-native launcher with cyan/purple aesthetic
+   ════════════════════════════════════════════════════════════════════════════ */
+
+@import "~/.config/rofi/colors.rasi"
+
+* {
+    font:            "JetBrainsMono Nerd Font 13";
+    background:      transparent;
+    text-color:      @text-main;
+}
+
+window {
+    background-color: @bg-dark;
+    border:           2px solid;
+    border-color:     @ai-cyan;
+    border-radius:    16px;
+    width:            600px;
+    padding:          8px;
+}
+
+mainbox {
+    background-color: transparent;
+    children:         [ "inputbar", "listview" ];
+    spacing:          8px;
+    padding:          8px;
+}
+
+inputbar {
+    background-color: @bg-module;
+    border-radius:    12px;
+    padding:          10px 16px;
+    spacing:          10px;
+    children:         [ "prompt", "entry" ];
+}
+
+prompt {
+    background-color: transparent;
+    text-color:       @ai-cyan;
+    padding:          4px 0;
+}
+
+entry {
+    background-color: transparent;
+    text-color:       @text-main;
+    placeholder-color:@text-dim;
+    placeholder:      "Type a command or query...";
+    padding:          4px 0;
+}
+
+listview {
+    background-color: transparent;
+    lines:            8;
+    spacing:          4px;
+    padding:          4px 0;
+}
+
+element {
+    background-color: transparent;
+    border-radius:    10px;
+    padding:          10px 14px;
+    spacing:          12px;
+    children:         [ "element-icon", "element-text" ];
+    orientation:      horizontal;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color:       @text-main;
+}
+
+element selected.normal {
+    background-color: linear-gradient(to right, @ai-cyan-dim, @ai-purple-dim);
+    text-color:       @ai-cyan;
+}
+
+element-icon {
+    size:             24px;
+    background:       transparent;
+}
+
+element-text {
+    background-color: transparent;
+    text-color:       inherit;
+    vertical-align:   0.5;
+}

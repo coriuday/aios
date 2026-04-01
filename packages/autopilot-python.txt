@@ -1,0 +1,22 @@
+# AIOS Autopilot + Presence — Python dependencies
+# pip install --user -r packages/autopilot-python.txt
+
+# Presence detection
+opencv-python-headless   # face detection (headless = no GUI deps)
+webrtcvad                # voice activity detection
+sounddevice              # microphone access
+evdev                    # keyboard/mouse event monitoring (Linux)
+
+# System monitoring
+psutil                   # CPU/memory/disk/network/processes
+
+# File watching
+watchdog                 # filesystem change monitoring
+
+# Networking
+httpx                    # async HTTP (Ollama communication)
+
+# Already in ai-python.txt (listed here for reference):
+# numpy
+# rich
+# aiofiles

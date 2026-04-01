@@ -1,0 +1,227 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   AIOS — Waybar Theme
+   Color palette: Cyan/Purple AI aesthetic
+   ════════════════════════════════════════════════════════════════════════════ */
+
+@define-color ai-cyan    #00d4ff;
+@define-color ai-purple  #7b2ff7;
+@define-color ai-green   #00ff88;
+@define-color bg-dark    rgba(10, 10, 20, 0.92);
+@define-color bg-module  rgba(20, 20, 35, 0.85);
+@define-color text-main  #e2e8f0;
+@define-color text-dim   #94a3b8;
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+    font-size: 13px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background-color: @bg-dark;
+    border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+    color: @text-main;
+    transition: background-color 0.3s ease;
+    border-radius: 12px;
+}
+
+/* ── Workspaces ─────────────────────────────────────────────────────────── */
+#workspaces {
+    margin: 0 4px;
+    background: @bg-module;
+    border-radius: 10px;
+    padding: 0 4px;
+}
+
+#workspaces button {
+    padding: 4px 8px;
+    background: transparent;
+    color: @text-dim;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+#workspaces button:hover {
+    background: rgba(0, 212, 255, 0.15);
+    color: @ai-cyan;
+}
+
+#workspaces button.active {
+    background: linear-gradient(45deg, rgba(0, 212, 255, 0.3), rgba(123, 47, 247, 0.3));
+    color: @ai-cyan;
+    font-weight: bold;
+}
+
+#workspaces button.urgent {
+    background: rgba(255, 70, 70, 0.3);
+    color: #ff4646;
+    animation: blink 0.5s step-end infinite alternate;
+}
+
+/* ── Window title ───────────────────────────────────────────────────────── */
+#window {
+    padding: 0 12px;
+    color: @text-dim;
+    font-style: italic;
+}
+
+/* ── Clock ──────────────────────────────────────────────────────────────── */
+#clock {
+    background: @bg-module;
+    color: @ai-cyan;
+    padding: 4px 14px;
+    border-radius: 10px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+/* ── AIOS Status ────────────────────────────────────────────────────────── */
+#custom-aios-status {
+    background: @bg-module;
+    color: @ai-green;
+    padding: 4px 12px;
+    border-radius: 10px;
+    margin: 0 4px;
+    border: 1px solid rgba(0, 255, 136, 0.2);
+}
+
+#custom-aios-status.offline {
+    color: #ff6b6b;
+    border-color: rgba(255, 107, 107, 0.3);
+}
+
+/* ── AI Query Button ────────────────────────────────────────────────────── */
+#custom-ai-query {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(123, 47, 247, 0.2));
+    color: @ai-cyan;
+    padding: 4px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    font-weight: bold;
+    transition: all 0.2s ease;
+}
+
+#custom-ai-query:hover {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.35), rgba(123, 47, 247, 0.35));
+    border-color: @ai-cyan;
+}
+
+/* ── Modules ────────────────────────────────────────────────────────────── */
+#cpu,
+#memory,
+#temperature,
+#battery,
+#network,
+#pulseaudio,
+#tray {
+    background: @bg-module;
+    color: @text-main;
+    padding: 4px 10px;
+    border-radius: 8px;
+    margin: 3px 2px;
+    transition: background 0.2s ease;
+}
+
+#cpu:hover,
+#memory:hover,
+#network:hover {
+    background: rgba(0, 212, 255, 0.1);
+}
+
+#cpu {
+    color: #74c7ec;
+}
+
+#memory {
+    color: #a6e3a1;
+}
+
+#temperature {
+    color: #fab387;
+}
+
+#temperature.critical {
+    background: rgba(255, 50, 50, 0.3);
+    color: #f38ba8;
+    animation: blink 1s step-end infinite alternate;
+}
+
+/* ── Battery ────────────────────────────────────────────────────────────── */
+#battery {
+    color: @ai-green;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: @ai-cyan;
+}
+
+#battery.warning:not(.charging) {
+    background: rgba(250, 189, 47, 0.2);
+    color: #f9e2af;
+}
+
+#battery.critical:not(.charging) {
+    background: rgba(243, 139, 168, 0.3);
+    color: #f38ba8;
+    animation: blink 0.5s step-end infinite alternate;
+}
+
+/* ── Network ────────────────────────────────────────────────────────────── */
+#network.disconnected {
+    background: rgba(255, 70, 70, 0.2);
+    color: #f38ba8;
+}
+
+/* ── Audio ──────────────────────────────────────────────────────────────── */
+#pulseaudio.muted {
+    color: @text-dim;
+}
+
+/* ── Tray ───────────────────────────────────────────────────────────────── */
+#tray {
+    padding: 4px 8px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: rgba(243, 139, 168, 0.3);
+}
+
+/* ── Power Button ───────────────────────────────────────────────────────── */
+#custom-power {
+    background: rgba(243, 139, 168, 0.15);
+    color: #f38ba8;
+    padding: 4px 12px;
+    border-radius: 8px;
+    margin: 3px 4px 3px 2px;
+    border: 1px solid rgba(243, 139, 168, 0.2);
+    font-size: 14px;
+}
+
+#custom-power:hover {
+    background: rgba(243, 139, 168, 0.3);
+    border-color: #f38ba8;
+}
+
+/* ── Animation ──────────────────────────────────────────────────────────── */
+@keyframes blink {
+    to {
+        opacity: 0.5;
+    }
+}
+
+/* ── Tooltip ────────────────────────────────────────────────────────────── */
+tooltip {
+    background: rgba(10, 10, 20, 0.95);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    border-radius: 8px;
+    color: @text-main;
+    font-size: 12px;
+}

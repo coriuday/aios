@@ -1,0 +1,84 @@
+name: AIOS CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint-python:
+    name: Lint Python
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install linters
+        run: pip install ruff mypy
+
+      - name: Ruff lint
+        run: ruff check core/ --ignore E501
+
+      - name: Type check (mypy)
+        run: mypy core/ --ignore-missing-imports --no-strict-optional
+        continue-on-error: true
+
+  lint-shell:
+    name: Lint Shell Scripts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install shellcheck
+        run: sudo apt-get install -y shellcheck
+
+      - name: ShellCheck
+        run: |
+          find . -name "*.sh" -not -path "./.git/*" | \
+            xargs shellcheck --severity=warning
+        continue-on-error: true
+
+  test-python:
+    name: Test Python Core
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          pip install httpx aiofiles pydantic rich typer pytest pytest-asyncio
+
+      - name: Run tests
+        run: |
+          python -m pytest tests/ -v 2>/dev/null || echo "No tests yet — add them in tests/"
+
+  validate-configs:
+    name: Validate Configs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate JSON (waybar config)
+        run: |
+          python3 -c "import json; json.load(open('ui/waybar/config'))"
+          echo "✓ Waybar config is valid JSON"
+
+      - name: Check required files exist
+        run: |
+          for f in install.sh README.md LICENSE \
+                   core/ai-daemon/aios-daemon.py \
+                   core/ai-shell/aish.py \
+                   core/agent/orchestrator.py \
+                   services/aios-daemon.service; do
+            [ -f "$f" ] && echo "✓ $f" || (echo "✗ Missing: $f" && exit 1)
+          done

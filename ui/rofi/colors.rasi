@@ -1,0 +1,12 @@
+/* AIOS Rofi Color Variables */
+* {
+    ai-cyan:        #00d4ff;
+    ai-purple:      #7b2ff7;
+    ai-green:       #00ff88;
+    ai-cyan-dim:    rgba(0, 212, 255, 0.15);
+    ai-purple-dim:  rgba(123, 47, 247, 0.15);
+    bg-dark:        rgba(10, 10, 20, 0.96);
+    bg-module:      rgba(20, 20, 40, 0.90);
+    text-main:      #e2e8f0;
+    text-dim:       #64748b;
+}

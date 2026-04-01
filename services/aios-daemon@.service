@@ -1,0 +1,28 @@
+[Unit]
+Description=AIOS Daemon — AI-Native OS Core Service
+Documentation=https://github.com/yourusername/aios
+After=network.target ollama.service
+Wants=ollama.service
+
+[Service]
+Type=simple
+User=%i
+Environment="AIOS_DIR=%h/.aios"
+Environment="OLLAMA_HOST=http://localhost:11434"
+Environment="AIOS_MODEL=llama3.2:3b"
+Environment="AIOS_VERSION=0.1.0"
+ExecStart=/usr/bin/python3 %h/.aios/core/ai-daemon/aios-daemon.py
+Restart=on-failure
+RestartSec=5s
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=aios-daemon
+
+# Security hardening
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=%h/.aios %h/.config/aios
+
+[Install]
+WantedBy=default.target

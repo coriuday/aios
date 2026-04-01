@@ -1,0 +1,29 @@
+# AIOS UI Packages — Hyprland + Wayland stack
+# Install with: pacman -S --needed - < packages/ui.txt
+
+hyprland
+xdg-desktop-portal-hyprland
+waybar
+dunst
+kitty
+nautilus
+grim
+slurp
+wl-clipboard
+brightnessctl
+playerctl
+pipewire
+pipewire-pulse
+wireplumber
+polkit-gnome
+qt5-wayland
+qt6-wayland
+nwg-look
+hyprpaper
+ttf-jetbrains-mono-nerd
+ttf-nerd-fonts-symbols
+noto-fonts
+noto-fonts-emoji
+pavucontrol
+network-manager-applet
+blueman
